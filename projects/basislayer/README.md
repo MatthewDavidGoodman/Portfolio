@@ -8,11 +8,11 @@ This directory contains a **standalone, reproducible public extract** of the und
 
 Requires Python 3.10+ and uses only the standard library.
 
-\`\`\`bash
+```bash
 cd projects/basislayer
 python3 basislayer_model.py
 python3 -m unittest discover -s tests -v
-\`\`\`
+```
 
 The main example evaluates:
 
@@ -25,10 +25,10 @@ Both are deterministic **offline scenarios**, not executable offers. Some histor
 
 | Function | Purpose |
 |---|---|
-| \`underwrite\` | Economic, capacity, health-factor and eligibility checks |
-| \`recursive_loop\` | Simulated deposit/borrow/redeposit sequence with optional market constraints |
-| \`liquidation_stress\` | Simplified settlement delay, haircut and residual-shortfall sensitivity |
-| \`borrow_apr\` | Illustrative Aave-style utilization kink |
+| `underwrite` | Economic, capacity, health-factor and eligibility checks |
+| `recursive_loop` | Simulated deposit/borrow/redeposit sequence with optional market constraints |
+| `liquidation_stress` | Simplified settlement delay, haircut and residual-shortfall sensitivity |
+| `borrow_apr` | Illustrative Aave-style utilization kink |
 
 This model cannot verify actual investor eligibility, active Horizon reserve caps, enforce liquidator service agreements, or execute onchain transactions. Its liquidation module is an economic proxy, **not** the real protocol close-factor or transfer-agent process. It cannot estimate default probabilities from the short NAV sample.
 
