@@ -18,7 +18,8 @@ python3 -m unittest discover -s tests -v
 The main example evaluates:
 
 - $100m JAAA collateral / $80m RLUSD borrow → **REJECT** under dated pool-capacity and safety-policy assumptions.
-- $2m JAAA collateral / $0.8m borrow → **CONDITIONAL**, subject to issuer and investor permissions, live caps and liquidation commitments.
+- $2m JAAA collateral / $0.8m borrow (40% LTV) → **CONDITIONAL** conservative pilot, subject to permissions and capacity.
+- $2m JAAA collateral / $1.2m borrow (60% LTV) → **CONDITIONAL** midpoint; initial health factor ~1.48. This is not an executed loan.
 
 Both are deterministic **offline scenarios**, not executable offers. Some historical inputs and LTV parameters come from November 2026 snapshots; borrowing-rate dynamics use an illustrative piecewise interest-rate model. JAAA 5.13% is a trailing reference yield, **not** a guaranteed return. Other collateral yields remain assumptions.
 
@@ -51,5 +52,9 @@ The separate `pricing_scenarios.py` module uses explicit one-year **constant-rat
 | Hypothetical 7% asset, 80% debt at 3% | 23.00% | 22.25% | 21.75% |
 | Same hypothetical at 3.5% debt | 21.00% | 20.25% | 19.75% |
 | JAAA trailing 5.13% assumed to persist, 40% debt at 3.5% | 6.22% | 5.97% | 5.80% |
+| Same JAAA assumptions, 60% debt at 3.5% | 7.58% | **7.20%** | 6.95% |
+| Same JAAA assumptions, 80% debt at 3.5% | 11.65% | 10.90% | 10.40% |
+
+At 40%, 60%, and 80% JAAA LTV, model initial health factors are approximately 2.23, 1.48, and 1.11 (assuming an 89% liquidation threshold). The 80% scenario fails the prototype’s internal 1.15 minimum health-factor policy. All quotes are constant-rate scenarios, and 60% has not received live permission, capacity or liquidator approval.
 
 The 7%-yield asset **has not been identified or approved** for 80% collateralized borrowing. No high-return case is an executable offer. The 5.13% JAAA figure is a trailing observed APY, not a promised future yield. Neither the old model nor this pricing appendix validates a historical investment backtest.
