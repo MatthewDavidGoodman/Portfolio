@@ -11,6 +11,7 @@ Requires Python 3.10+ and uses only the standard library.
 ```bash
 cd projects/basislayer
 python3 basislayer_model.py
+python3 pricing_scenarios.py
 python3 -m unittest discover -s tests -v
 ```
 
@@ -40,3 +41,15 @@ This model cannot verify actual investor eligibility, active Horizon reserve cap
 - [Aave governance and collateral risk reviews](https://governance.aave.com/)
 
 **Academic prototype only.** No token issuance, financing, investment, or partnership claims.
+
+## Fixed-income leverage pricing: original hypothesis versus JAAA
+
+The separate `pricing_scenarios.py` module uses explicit one-year **constant-rate assumptions** and keeps two paying parties separate:
+
+| Illustration | Gross ROE | Borrower-net ROE after a 15bp collateral fee | Combined surplus after issuer's separate 10bp fee |
+|---|---:|---:|---:|
+| Hypothetical 7% asset, 80% debt at 3% | 23.00% | 22.25% | 21.75% |
+| Same hypothetical at 3.5% debt | 21.00% | 20.25% | 19.75% |
+| JAAA trailing 5.13% assumed to persist, 40% debt at 3.5% | 6.22% | 5.97% | 5.80% |
+
+The 7%-yield asset **has not been identified or approved** for 80% collateralized borrowing. No high-return case is an executable offer. The 5.13% JAAA figure is a trailing observed APY, not a promised future yield. Neither the old model nor this pricing appendix validates a historical investment backtest.
