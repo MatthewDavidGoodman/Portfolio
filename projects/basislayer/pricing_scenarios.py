@@ -14,6 +14,7 @@ class Case:
     borrow_rate: float
     issuer_bps: float = 10.0
     borrower_bps: float = 15.0
+    liquidation_threshold: float | None = None
 
     def evaluate(self):
         c, d = self.collateral_m, self.debt_m
@@ -25,6 +26,9 @@ class Case:
         issuer_fee = c * self.issuer_bps / 10000
         return {
             "equity_m": equity,
+            "ltv": d / c,
+            "health_factor": (c * self.liquidation_threshold / d if d > 0 and self.liquidation_threshold else None),
+            "nav_decline_to_liquidation": (1 - d / (c * self.liquidation_threshold) if d > 0 and self.liquidation_threshold else None),
             "gross_roe": gross_income / equity,
             "borrower_net_roe": (gross_income - borrower_fee) / equity,
             "combined_surplus_roe": (gross_income - borrower_fee - issuer_fee) / equity,
@@ -37,7 +41,9 @@ if __name__ == "__main__":
     examples = {
         "Tsai hypothetical (7% asset, 3% debt, 80% LTV)": Case(100, 80, .07, .03),
         "Tsai hypothetical (7% asset, 3.5% debt, 80% LTV)": Case(100, 80, .07, .035),
-        "JAAA pilot (5.13% trailing APY, 3.5% debt, 40% LTV)": Case(2, .8, .0513, .035),
+        "JAAA 40% LTV (conservative pilot)": Case(2, .8, .0513, .035, liquidation_threshold=.89),
+        "JAAA 60% LTV (middle case)": Case(2, 1.2, .0513, .035, liquidation_threshold=.89),
+        "JAAA 80% LTV (fails internal HF policy)": Case(2, 1.6, .0513, .035, liquidation_threshold=.89),
     }
     for name, case in examples.items():
         print(name, case.evaluate())
